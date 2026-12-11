@@ -45,10 +45,26 @@ The full `models.yaml` reference is in modelship's
 The API is served at `http://<add-on-host>:8000/modelship/v1`, and
 `/modelship/health` answers once the gateway is up, before the models have loaded.
 
+### Secrets
+
+A `models.yaml` never holds a token. A model's MCP server refers to one by name,
+`authorization: {secret: ha_mcp_token}`, and the value goes in `secrets.yaml` in the
+add-on config folder, next to `models.yaml`:
+
+```yaml
+# secrets.yaml
+ha_mcp_token: "<long-lived access token>"
+```
+
+Quote a value that YAML could read as a number. The file is read again whenever it
+changes, so adding a secret needs no restart. A start that names a secret the file lacks
+fails with `unknown secret`. Needs modelship 0.13.0 or newer.
+
 ### Files you can see and edit
 
 - **Configs** live in this add-on's config folder (the `addon_config` mount). Put
-  your `models.yaml` there and set `config_file: models.yaml`.
+  your `models.yaml` there and set `config_file: models.yaml`. `secrets.yaml` goes in
+  the same folder.
 - **Weights / cache** live under `cache_dir` (default `/share/modelship`),
   accessible via the Samba share or File editor add-ons. Delete the folder to reclaim
   disk; it re-downloads on next start.
