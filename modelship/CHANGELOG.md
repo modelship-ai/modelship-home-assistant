@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.24
+
+- Bump bundled modelship to 0.13.0.
+
+
 ## 0.3.23
 
 - Read secrets (`{secret: name}` in a `models.yaml`) from `secrets.yaml` in the add-on config folder (needs modelship 0.13.0).
