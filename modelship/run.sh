@@ -52,6 +52,10 @@ case "$CONFIG_FILE" in
 esac
 echo "[run] using custom config: $CONFIG_PATH"
 
+# --- Secrets: tokens a models.yaml names as {secret: name} ----------------------
+# secrets.yaml sits beside models.yaml in the add-on config folder; modelship never creates it.
+export MSHIP_SECRETS_FILE="${MSHIP_SECRETS_FILE:-/config/secrets.yaml}"
+
 # `mship start` always reconciles: the running cluster matches the config exactly, so
 # editing models.yaml removes/replaces dropped deployments instead of leaving stale ones.
 echo "[run] starting modelship (cache=${CACHE_DIR}, log=${MSHIP_LOG_LEVEL}, state=${MSHIP_STATE_STORE:-memory://})"
