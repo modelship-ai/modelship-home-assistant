@@ -14,6 +14,8 @@ val = ""
 if os.path.exists(path):
     with open(path) as f:
         val = json.load(f).get(key, "")
+if isinstance(val, list):
+    val = ",".join(str(v) for v in val)
 print("" if val is None else val)
 PY
 }
@@ -30,6 +32,10 @@ mkdir -p "$CACHE_DIR"
 [ -d "$CACHE_DIR/hf" ] && [ ! -e "$CACHE_DIR/huggingface" ] && mv "$CACHE_DIR/hf" "$CACHE_DIR/huggingface"
 
 HF_TOKEN_OPT="$(read_opt hf_token)"; [ -n "$HF_TOKEN_OPT" ] && export HF_TOKEN="$HF_TOKEN_OPT"
+
+# --- Loaders the image doesn't carry --------------------------------------------
+# `mship start` installs them into /data/node-cache/envs first; a start that finds them installed downloads nothing.
+EXTRA_LOADERS="$(read_opt extra_loaders)"; [ -n "$EXTRA_LOADERS" ] && export MSHIP_EXTRA_LOADERS="$EXTRA_LOADERS"
 
 # --- State store --------------------------------------------------------------
 # memory:// (default) or redis://host:port/db. The start below rebuilds the cluster from the

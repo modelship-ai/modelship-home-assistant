@@ -1,5 +1,5 @@
 name: Modelship
-version: "0.3.25"
+version: "0.3.26"
 slug: modelship
 description: >-
   Run a local modelship server (OpenAI-compatible API) for Home Assistant —
@@ -39,4 +39,5 @@ schema:
   state_store: str?
   cache_dir: str?
   hf_token: password?
+  extra_loaders: list(vllm)?
   redis_password: password?

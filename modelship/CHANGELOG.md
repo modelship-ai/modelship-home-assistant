@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.26
+
+- New `extra_loaders` option: set it to `vllm` to run `vllm` models. Since modelship 0.14.0 the image no longer carries vLLM; the first start installs it into the add-on's data folder (about 3 GB), later starts reuse it.
+
 ## 0.3.25
 
 - Bump bundled modelship to 0.14.0.
