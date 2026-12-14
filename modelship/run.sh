@@ -14,6 +14,8 @@ val = ""
 if os.path.exists(path):
     with open(path) as f:
         val = json.load(f).get(key, "")
+if isinstance(val, list):
+    val = ",".join(str(v) for v in val)
 print("" if val is None else val)
 PY
 }
