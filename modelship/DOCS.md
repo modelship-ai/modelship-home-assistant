@@ -23,6 +23,7 @@ your own `models.yaml` (set via `config_file`).
 | `redis_password` | _(unset)_ | Password for a `redis://` `state_store`. It cannot go in the URI. |
 | `cache_dir` | `/share/modelship` | Durable root for model weights (the Hugging Face cache lives in `<cache_dir>/huggingface`). Lives under `/share` so it's reachable from the Samba/File-editor add-ons and can be cleared. |
 | `hf_token` | _(unset)_ | Hugging Face token, only needed for gated models. |
+| `extra_loaders` | _(unset)_ | `vllm` installs vLLM, which the image doesn't carry, for models with `loader: vllm`. The first start after setting it downloads about 3 GB; later starts find it installed. Every other loader is in the image. |
 
 The add-on **reconciles** on every start: the running models are made to match your
 `models.yaml` exactly, so editing the config removes or replaces the old
@@ -68,6 +69,9 @@ fails with `unknown secret`. Needs modelship 0.13.0 or newer.
 - **Weights / cache** live under `cache_dir` (default `/share/modelship`),
   accessible via the Samba share or File editor add-ons. Delete the folder to reclaim
   disk; it re-downloads on next start.
+- **vLLM**, once `extra_loaders` names it, lives in the add-on's own data folder with
+  the compiled kernels, so Home Assistant's backups of the add-on include it. Unsetting
+  the option doesn't remove it.
 
 ## Connecting Home Assistant
 
