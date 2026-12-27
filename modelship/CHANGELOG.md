@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.28
+
+- Bump bundled modelship to 0.16.0.
+
+
 ## 0.3.27
 
 - Bump bundled modelship to 0.15.0.
